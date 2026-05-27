@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Yield Prediction</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+      .transparent-logo {
+        opacity: 0.7;
+      }
+      h1 {
+        color: rgb(197, 98, 17);
+      }
+      body {
+        background-color: rgb(241, 241, 235);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        margin: 0;
+      }
+      .carousel-item img {
+        height: 100vh;
+        object-fit: cover;
+      }
+
+      .navbar {
+        background-color: rgba(0, 0, 0, 0.7) !important;
+        position: fixed;
+        width: 100%;
+        z-index: 10;
+        top: 0;
+        padding: 10px 0;
+      }
+
+      .navbar a {
+        color: white !important;
+        font-size: 1.2rem;
+        margin-right: 30px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .navbar a:hover {
+        color: #f8c21d !important;
+        text-decoration: underline;
+      }
+
+      .navbar .active {
+        color: #f8c21d !important;
+        text-decoration: underline;
+      }
+
+      .carousel-caption {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 90%;
+        overflow: hidden;
+      }
+
+      .carousel-caption h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .carousel-caption p {
+        font-size: 1.5rem;
+        font-weight: bold;
+        font-style: italic;
+        margin-bottom: 30px;
+        line-height: 1.4;
+      }
+
+      .custom-button {
+        background-color: black;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        padding: 15px 25px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        margin-bottom: 15px;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      .custom-button:hover {
+        background-color: darkgray;
+        opacity: 1;
+      }
+
+      /* Footer Styles */
+      .footer {
+        background-image: url("https://tse1.mm.bing.net/th?id=OIP.h0b9ZtS2Pz1PvmTjloEvhgHaBl&pid=Api&P=0&h=180");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 60px 0;
+        color: white;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer .contact-us {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .footer .contact-us h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      .footer .contact-us p {
+        font-size: 1.5rem;
+        font-weight: bold;
+        font-style: italic;
+        margin-bottom: 30px;
+      }
+
+      .footer .contact-button {
+        background-color: #f8c21d;
+        color: white;
+        font-size: 18px;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .footer .contact-button:hover {
+        background-color: #d8a417;
+      }
+
+      .footer-bar {
+        background-color: rgba(113, 206, 59, 0.7);
+        color: black;
+        padding: 15px 0;
+        font-size: 1rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-bar p {
+        margin: 0;
+      }
+
+      /* Card Styles */
+      .c-heading {
+        font-size: 50px;
+        font-weight: bolder;
+      }
+      .card {
+        border: 2px solid black; /* Black border */
+        border-radius: 10px;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2); /* Shadow effect */
+        margin-bottom: 30px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .card img {
+        border-radius: 10px 10px 0 0;
+        object-fit: cover;
+        height: 200px; /* Fixed height for equal image size */
+        width: 100%;
+      }
+
+      .card-body {
+        text-align: center;
+        padding: 20px;
+        flex-grow: 1;
+      }
+
+      .card-body h5 {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      .card-body p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        color: #555;
+      }
+
+      .card-body .btn {
+        background-color: #f8c21d;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 25px;
+        transition: all 0.3s ease;
+      }
+
+      .card-body .btn:hover {
+        background-color: darkorange;
+      }
+      .card:hover {
+        transform: translateY(-10px); /* Slightly move the card upwards */
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3); /* Enhance the shadow */
+        transition: all 0.3s ease; /* Smooth transition effect */
+        background-color: #f8f8f8; /* Slightly change the background color */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-overlay"></div>
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <h1>
+          <b><i>CroPulse</i></b>
+        </h1>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="{{ url_for('home') }}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('yield_predict') }}"
+                >Predict Yield</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="{{ url_for('fertilizers_recommendation') }}"
+                >Fertilizer Recommendation</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('crop_recommendation') }}"
+                >Crop Recommendation</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('contact') }}">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      id="cropCarousel"
+      class="carousel slide mb-5"
+      data-bs-ride="carousel"
+      data-bs-interval="3000"
+    >
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="https://wallpapercave.com/wp/wp5600056.jpg"
+            class="d-block w-100"
+            alt="Crop Image 1"
+          />
+          <div class="carousel-caption">
+            <h2>
+              <i
+                >Welcome to
+                <h1>CroPulse</h1></i
+              >
+            </h2>
+            <p>
+              "Empowering Farmers with Smart Solutions for Crop Prediction,
+              Yield Forecasting, and Tailored Fertilizer Recommendations"
+            </p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://agrilifetoday.tamu.edu/wp-content/uploads/2023/05/20210428_Crops_LM_0011.jpg"
+            class="d-block w-100"
+            alt="Crop Image 2"
+          />
+          <div class="carousel-caption">
+            <h2>
+              <i
+                >Welcome to
+                <h1>CroPulse</h1></i
+              >
+            </h2>
+            <p>
+              "Empowering Farmers with Smart Solutions for Crop Prediction,
+              Yield Forecasting, and Tailored Fertilizer Recommendations"
+            </p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://cdn.britannica.com/78/143378-050-EC3B70F4/corn-plant-growth-steps.jpg"
+            class="d-block w-100"
+            alt="Crop Image 3"
+          />
+          <div class="carousel-caption">
+            <h2>
+              <i
+                >Welcome to
+                <h1>CroPulse</h1></i
+              >
+            </h2>
+            <p>
+              "Empowering Farmers with Smart Solutions for Crop Prediction,
+              Yield Forecasting, and Tailored Fertilizer Recommendations"
+            </p>
+          </div>
+        </div>
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#cropCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#cropCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+    <h3 class="c-heading text-center">Our Services</h3>
+    <!-- Cards Section -->
+    <div class="container my-5">
+      <div class="row text-center">
+        <!-- Crop Prediction Card -->
+        <div class="col-md-4">
+          <div class="card">
+            <img
+              src="https://waterai.earth/research/crop_yields_zambia/header.jpg"
+              class="card-img-top"
+              alt="Crop Prediction"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Crop Prediction</h5>
+              <p class="card-text">
+                Utilize machine learning algorithms to predict the most suitable
+                crops for your land.
+              </p>
+              <a href="{{ url_for('info_crop_prediction') }}" class="btn"
+                >Learn More</a
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Yield Prediction Card -->
+        <div class="col-md-4">
+          <div class="card">
+            <img
+              src="https://static.javatpoint.com/tutorial/machine-learning/images/crop-yield-prediction-using-machine-learning.png"
+              class="card-img-top"
+              alt="Yield Prediction"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Yield Prediction</h5>
+              <p class="card-text">
+                Predict the yield of crops based on various environmental and
+                soil conditions.
+              </p>
+              <a href="{{ url_for('info_yield_prediction') }}" class="btn"
+                >Learn More</a
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Fertilizer Recommendation Card -->
+        <div class="col-md-4">
+          <div class="card">
+            <img
+              src="https://www.lopinion.ma/photo/art/grande/67475096-47708057.jpg?v=1663690847"
+              class="card-img-top"
+              alt="Fertilizer Recommendation"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Fertilizer Recommendation</h5>
+              <p class="card-text">
+                Get customized fertilizer recommendations for optimal crop
+                growth.
+              </p>
+              <a href="{{ url_for('info_fertilizer_prediction') }}" class="btn"
+                >Learn More</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer Section -->
+    <div class="footer">
+      <div class="contact-us" id="contact-us">
+        <h3>Contact Us</h3>
+        <p>Have any questions or suggestions? Feel free to reach out to us!</p>
+        <a href="{{ url_for('contact') }}">
+          <button class="contact-button">Contact Us</button>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <p class="text-center">&copy; 2024 CroPulse. All rights reserved.</p>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-DBXHz4kpe6gxtN9pzZ0pC7zO6z0i3hRGs7fjzH3PBBOgfwnfrt0qCBY00pzQw+5A"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

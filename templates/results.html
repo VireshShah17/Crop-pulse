@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('https://tse3.mm.bing.net/th?id=OIP.am7bWk-a6V5TBMEAZpbd_AHaE7&pid=Api&P=0&h=180') no-repeat center center/cover;
+        }
+        .content-box {
+            background-color: rgba(255, 255, 255, 0.9); /* Slight transparency */
+            padding: 50px;
+            border-radius: 10px;
+            border: 2px solid black; /* Black solid border */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); /* Increased shadow */
+            text-align: center;
+            max-width: 500px; /* Increased max-width */
+            width: 100%;
+        }
+        h1 {
+            margin-bottom: 25px;
+            font-size: 28px; /* Increased font size */
+            color: #333;
+        }
+        p {
+            margin-bottom: 35px;
+            font-size: 20px; /* Increased font size */
+            color: #555;
+        }
+        a {
+            font-size: 18px; /* Increased font size */
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-box">
+        <h1>Prediction</h1>
+        <p>The prediction is: {{ prediction }}</p>
+        <a href="/">Go back</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+.transparent-logo {
+    opacity: 0.7;
+  }
+
+  body {
+    background-color: rgb(241, 241, 235);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .carousel-item img {
+    height: 100vh;
+    object-fit: cover;
+  }
+
+  .navbar {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+    top: 0;
+    padding: 10px 0;
+  }
+
+  .navbar a {
+    color: white !important;
+    font-size: 1.2rem;
+    margin-right: 30px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  .navbar a:hover {
+    color: #f8c21d !important;
+    text-decoration: underline;
+  }
+
+  .navbar .active {
+    color: #f8c21d !important;
+    text-decoration: underline;
+  }
+
+  .carousel-caption {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 90%;
+    overflow: hidden;
+  }
+
+  .carousel-caption h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+
+  .carousel-caption p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 30px;
+    line-height: 1.4;
+  }
+
+  .custom-button {
+    background-color: black;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    opacity: 1;
+    transition: all 0.3s ease;
+  }
+
+  .custom-button:hover {
+    background-color: darkgray;
+    opacity: 1;
+  }
+
+  /* Footer Styles */
+  .footer {
+    background-image: url('https://tse1.mm.bing.net/th?id=OIP.h0b9ZtS2Pz1PvmTjloEvhgHaBl&pid=Api&P=0&h=180');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 60px 0;
+    color: white;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer .contact-us {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .footer .contact-us h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .footer .contact-us p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .footer .contact-button {
+    background-color: #f8c21d;
+    color: white;
+    font-size: 18px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .footer .contact-button:hover {
+    background-color: #d8a417;
+  }
+
+  .footer-bar {
+    background-color: rgba(113, 206, 59, 0.7);
+    color: black;
+    padding: 15px 0;
+    font-size: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-bar p {
+    margin: 0;
+  }
+
+  /* Card Styles */
+  .c-heading{
+    font-size: 50px;
+    font-weight: bolder;
+  }
+  .card {
+border: 2px solid black; /* Black border */
+border-radius: 10px;
+box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2); /* Shadow effect */
+margin-bottom: 30px;
+display: flex;
+flex-direction: column;
+height: 100%;
+}
+
+
+  .card img {
+    border-radius: 10px 10px 0 0;
+    object-fit: cover;
+    height: 200px; /* Fixed height for equal image size */
+    width: 100%;
+  }
+
+  .card-body {
+    text-align: center;
+    padding: 20px;
+    flex-grow: 1;
+  }
+
+  .card-body h5 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .card-body p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #555;
+  }
+
+  .card-body .btn {
+    background-color: #f8c21d;
+    color: white;
+    border-radius: 50px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+  }
+
+  .card-body .btn:hover {
+    background-color: darkorange;
+  }
+
+  .form-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background-image: url('https://cdn.pixabay.com/photo/2015/04/10/00/41/crops-715538_960_720.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.form-label {
+    font-weight: 600; /* Semi-bold */
+    font-size: 1.1rem; /* Increase font size */
+}
+
+.submit-btn {
+    width: 50%;
+}

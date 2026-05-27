@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Prediction</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    h1 {
+      text-align: center;
+      font-style: italic;
+      margin-top: 15px;
+      margin-bottom: 20px;
+    }
+    /* Custom styling */
+    .container-fluid {
+      min-height: 100vh;
+    }
+    .image-section img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .content-section {
+      padding: 2rem;
+    }
+    .content-section p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .content-section h5 {
+      color: #333;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    /* Button styling */
+    .button-group {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .btn-custom {
+      font-size: 1.25rem;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 50px;
+      transition: background-color 0.3s;
+    }
+    .btn-brown {
+    background-color: brown;
+    color: white;
+  }
+  .btn-brown:hover {
+    background-color: #8B4513; /* Slightly darker shade for hover */
+  }
+    .btn-secondary.btn-custom:hover {
+      background-color: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  <h1>Crop Prediction</h1>
+  <div class="container-fluid">
+    <!-- Row 1: Image on Left, Text on Right -->
+    <div class="row w-100 align-items-center mb-4">
+      <!-- Image Section -->
+      <div class="col-md-6 image-section mb-4 mb-md-0">
+        <img src="https://wallpapercave.com/wp/wp3115794.jpg" alt="Crop Prediction Image">
+      </div>
+      <!-- Content Section -->
+      <div class="col-md-6 content-section">
+        <p>
+            Crop prediction leverages data analytics and machine learning to assist farmers and agricultural planners. 
+            By analyzing weather patterns, soil health, and historical crop yields, this technology enables accurate 
+            forecasting, optimal crop selection, and planting time recommendations. It is a game-changer for maximizing 
+            productivity while minimizing resource waste. <br>
+            Machine learning algorithms like decision trees, regression models, and neural networks are key tools 
+            in crop prediction. These models consider factors such as temperature, rainfall, soil pH, and nutrient levels, 
+            providing actionable insights. This proactive approach aids in mitigating risks like droughts and pest 
+            infestations, ensuring sustainable agricultural practices.
+        </p>
+      </div>
+    </div>
+
+    <!-- Row 2: Image on Right, Text on Left -->
+    <div class="row w-100 align-items-center mb-4 flex-md-row-reverse">
+      <!-- Image Section -->
+      <div class="col-md-6 image-section mb-4 mb-md-0">
+        <img src="https://geneticliteracyproject.org/wp-content/uploads/2018/03/corn-3-14-18-1.jpg" alt="Crop Prediction Image">
+      </div>
+      <!-- Content Section -->
+      <div class="col-md-6 content-section">
+        <p>
+            With crop prediction, farmers can achieve improved food security, efficient land use, and higher profitability. 
+          By reducing dependency on chemical inputs and adapting to climate changes, this innovative approach plays a 
+          crucial role in driving sustainable agriculture for a growing population.
+        </p>
+      </div>
+    </div>
+
+    <!-- Button Group -->
+    <div class="button-group mb-4">
+      <a href=" {{ url_for('crop_recommendation') }}" class="btn btn-brown btn-custom">Crop Prediction</a>
+      <a href="index.html" class="btn btn-secondary btn-custom">Back</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS and dependencies -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.0/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

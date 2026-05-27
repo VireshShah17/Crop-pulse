@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yield Prediction</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    h1 {
+      text-align: center;
+      font-style: italic;
+      margin-top: 15px;
+      margin-bottom: 20px;
+    }
+    /* Custom styling */
+    .container-fluid {
+      min-height: 100vh;
+    }
+    .image-section img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .content-section {
+      padding: 2rem;
+    }
+    .content-section p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .content-section h5 {
+      color: #333;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    /* Button styling */
+    .button-group {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .btn-custom {
+      font-size: 1.25rem;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 50px;
+      transition: background-color 0.3s;
+    }
+    .btn-brown {
+    background-color: brown;
+    color: white;
+  }
+  .btn-brown:hover {
+    background-color: #8B4513; /* Slightly darker shade for hover */
+  }
+    .btn-secondary.btn-custom:hover {
+      background-color: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  <h1>Yield Prediction</h1>
+  <div class="container-fluid">
+    <!-- Row 1: Image on Left, Text on Right -->
+    <div class="row w-100 align-items-center mb-4">
+      <!-- Image Section -->
+      <div class="col-md-6 image-section mb-4 mb-md-0">
+        <img src="https://images.squarespace-cdn.com/content/v1/57462f541bbee075320514a9/cff9327f-5922-4866-a0da-6fcb4c201050/wheat+stock+photo.jpeg" alt="Crop Prediction Image">
+      </div>
+      <!-- Content Section -->
+      <div class="col-md-6 content-section">
+        <p>
+          Crop Prediction Yield refers to the estimation of future crop production in terms of yield, often measured in quantity per unit area (e.g., tons per hectare). It leverages data analytics and advanced machine learning algorithms to analyze various agricultural and environmental factors that influence crop growth and output.
+        </p>
+      </div>
+    </div>
+
+    <!-- Row 2: Image on Right, Text on Left -->
+    <div class="row w-100 align-items-center mb-4 flex-md-row-reverse">
+      <!-- Image Section -->
+      <div class="col-md-6 image-section mb-4 mb-md-0">
+        <img src="https://d1g9yur4m4naub.cloudfront.net/image-handler/ts/20221213094742/ri/750/src/images/Article_Images/ImageForArticle_1022_16709428581882678.jpg" alt="Crop Prediction Image">
+      </div>
+      <!-- Content Section -->
+      <div class="col-md-6 content-section">
+        <h4>Key Elements in Crop Prediction Yield:</h4>
+        <p><b><i>Data Collection:</i></b> Factors such as soil quality, moisture levels, rainfall, temperature, and sunlight are collected. This data often includes historical weather data, soil test results, and satellite imagery, giving a comprehensive view of the conditions influencing crop yield.</p>
+        <p><b><i>Data Analysis and Modeling:</i></b> Machine learning models such as regression analysis, decision trees, and neural networks analyze the data to make predictions. These models are trained on historical yield data and can predict how different factors impact crop productivity.</p>
+        <p><b><i>Yield Prediction:</i></b> Using the analyzed data, the system forecasts the crop yield for the upcoming season or year. This includes the total expected output, optimal harvesting time, and even insights into which crops might perform better under specific conditions.</p>
+        <p><b><i>Benefits to Farmers and Agriculture:</i></b> By predicting yield, farmers can better plan resource allocation, minimize waste, and optimize their practices to increase profitability. Accurate yield predictions also help in mitigating risks related to climate variability, pests, and diseases.</p>
+        <p><b><i>Sustainable Agriculture:</i></b> Yield prediction contributes to sustainable practices by encouraging more efficient land use and minimizing chemical input overuse. It aids in preparing farmers to respond proactively to environmental changes, ultimately supporting food security and resource conservation.</p>
+      </div>
+    </div>
+
+    <!-- Button Group -->
+    <div class="button-group mb-4">
+      <a href="{{ url_for('yield_predict') }}" class="btn btn-brown btn-custom">Predict Yield</a>
+      <a href="index.html" class="btn btn-secondary btn-custom">Back</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS and dependencies -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.0/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

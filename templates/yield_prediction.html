@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Yield Prediction</title>
+    <!-- Bootstrap CSS -->
+    <link
+        rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-DyZvE3wXKZ5+5aB4+brT65EkQmIKwFzmZq8xKc1zF8Kx5h+wpZ9r2A3Rr1RZ7s4k"
+        crossorigin="anonymous"
+    />
+    <style>
+      body {
+          background-image: url('https://a-z-animals.com/media/2023/03/iStock-1386092327.jpg'); /* Background image */
+          background-size: cover; /* Cover the entire page */
+          background-position: center; /* Center the image */
+          background-repeat: no-repeat; /* Prevent repeating the image */
+          background-attachment: fixed; /* Make the background fixed on scroll */
+          background-color: #f8f9fa; /* Fallback color */
+      }
+      .main-content {
+          padding: 30px;
+          margin: 40px auto;
+          max-width: 600px;
+          border-radius: 8px;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent background */
+          position: relative;
+      }
+      h2 {
+          text-align: center;
+          margin-bottom: 20px;
+          color: #343a40;
+          z-index: 2;
+          position: relative;
+      }
+      .form-group label {
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+          display: block;
+          color: #343a40;
+          font-size: 1.3rem;
+      }
+      .form-control {
+          height: 50px;
+          font-size: 1.1rem;
+          margin-top: 0.5rem;
+          border-radius: 5px;
+          width: calc(100% - 1rem);
+          z-index: 2;
+          position: relative;
+      }
+      .form-group {
+          margin-bottom: 1.5rem;
+      }
+      .custom-button {
+            display: block;
+            margin: 20px auto; /* Center align the button */
+            background-color: black;
+            color: white;
+            font-size: 1.5rem; /* Increased font size */
+            height: 65px; /* Increased height */
+            width: 250px; /* Set width */
+            border-radius: 50px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            line-height: 65px; /* Align text vertically */
+        }
+
+.custom-button:hover {
+    background-color: #333;
+    transform: scale(1.05);
+    color: #f8f9fa; /* Hover text color */
+}
+
+  </style>
+</head>
+<body>
+    <div class="main-content">
+        <h2>Crop Yield Prediction</h2>
+        <div class="form-container">
+          <form action="{{ url_for('yield_predict') }}" method="POST">
+            <div class="form-group">
+              <label for="crop" class="col-form-label">Crop Type:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Gram"
+                  name="crop"
+                  required
+                />
+            </div>
+            <div class="form-group">
+                <label for="season" class="col-form-label">Season:</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g. Rabi"
+                    name="season"
+                    required
+                />
+            </div>
+            <div class="form-group">
+              <label for="state" class="col-form-label">State:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Assam"
+                  name="state"
+                  required
+                />
+            </div>
+            <div class="form-group">
+              <label for="area" class="col-form-label">Area (in hectares):</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="e.g. 1000"
+                  step="0.01"
+                  name="area"
+                  required
+                />
+            </div>
+            <div class="form-group">
+              <label for="production" class="col-form-label">Production (in metric tonnes):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  placeholder="e.g. 4000"
+                  name="production"
+                  required
+                />
+            </div>
+            <div class="form-group">
+              <label for="annual_rainfall" class="col-form-label">Annual Rainfall (in mm):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  placeholder="e.g. 50"
+                  name="annual_rainfall"
+                  required
+                />
+            </div>
+            <div class="form-group">
+              <label for="fertilizer" class="col-form-label">Fertilizer (in kg):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  placeholder="e.g. 50"
+                  name="fertilizer"
+                  required
+                />
+            </div>
+            <div class="form-group">
+              <label for="pesticide" class="col-form-label">Pesticide (in kg):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  placeholder="e.g. 50"
+                  name="pesticide"
+                  required
+                />
+            </div> 
+            <button type="submit" class="custom-button">Predict Yield</button>
+          </form>
+        </div>
+      </div>
+
+    <!-- Bootstrap JS and dependencies (optional for functionality) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js" integrity="sha384-cj8Z5P0bQOwOR0T1lAmoP0mI9Bq9gV3sAmOmR2W+JJwvx1tPeOdLwzZTVU4PTwY8" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-8fNN41BdP8h6AiY6FF4U0ZBBRrKk9PjX9xwGT7hiM9E7mF9uFfG9g4TeAn34JcKk" crossorigin="anonymous"></script>
+
+</body>
+</html> 
